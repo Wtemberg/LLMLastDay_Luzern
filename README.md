@@ -1,4 +1,4 @@
-# Chatty
+# LLM-Last-Day_Luzern
 
 A small chat app: one page, one backend file, one database table. Built with Next.js, TypeScript and PostgreSQL.
 
@@ -42,3 +42,9 @@ Open http://localhost:3000. The access code from `.env.example` is `change-me`. 
 To run the app and PostgreSQL in Docker, start Docker Desktop and run `docker compose up --build`. To run only PostgreSQL in Docker, run `docker compose up -d db`, then `npm install` and `npm run dev:postgres`. Both ways also need `.env` and Ollama as described above.
 
 Stop Docker with `docker compose down` before starting the local PGlite database: both use port 5433. Docker's database and `.data` are separate, so chats do not automatically move between them.
+
+## Deploy on Vercel
+
+The local database at `127.0.0.1:5433` and Ollama on your laptop are not accessible from Vercel. Create a hosted PostgreSQL database, for example through Vercel's Storage integration, and set its connection URL as `DATABASE_URL` in the Vercel project settings. Use a remotely accessible model provider for `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`, and set your chosen `ACCESS_CODE` there too. Do not copy the local `.env` values into Vercel.
+
+Apply the settings to the deployment environment you use (Production or Preview), then redeploy. A `401` means the access code does not match that deployment's `ACCESS_CODE`. A database connection error means the database URL or connectivity still needs attention.
