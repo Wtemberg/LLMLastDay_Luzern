@@ -15,9 +15,24 @@ type Message = { role: string; content: string; name?: string };
 // One table: a row is one chat with all its messages.
 let pool: Pool | undefined;
 async function db(sql: string, values: unknown[] = []) {
-  pool ??= new Pool({ connectionString: setting("DATABASE_URL") });
-  await pool.query("CREATE TABLE IF NOT EXISTS chats (id SERIAL PRIMARY KEY, title TEXT NOT NULL, messages JSONB NOT NULL)");
-  return (await pool.query(sql, values)).rows;
+  const connectionString = setting("DATABASE_URL");
+  if (process.env.VERCEL) {
+    const host = new URL(connectionString).hostname.toLowerCase();
+    if (host === "localhost" || host === "[::1]" || host.startsWith("127.")) {
+      throw new Error("DATABASE_URL points to localhost. On Vercel, configure a hosted PostgreSQL database and redeploy.");
+    }
+  }
+  pool ??= new Pool({ connectionString });
+  try {
+    await pool.query("CREATE TABLE IF NOT EXISTS chats (id SERIAL PRIMARY KEY, title TEXT NOT NULL, messages JSONB NOT NULL)");
+    return (await pool.query(sql, values)).rows;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ECONNREFUSED") {
+      console.error("Database connection refused.");
+      throw new Error("Could not connect to the database. Check DATABASE_URL and ensure PostgreSQL is running and accessible.");
+    }
+    throw error;
+  }
 }
 
 async function askModel(messages: Message[]) {

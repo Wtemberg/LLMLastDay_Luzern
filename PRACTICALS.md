@@ -13,7 +13,7 @@ You have a favorite? Rewrite the app in another stack, or use another host or pi
 
 1. **Get ready.** Choose a name for your group and tell your lecturer. Install what is missing: see "What you need" below. Then copy the folder `Practicals - Chat App` out of the course repository, for example to your desktop. Name it `chatty`.
 2. **Find the parts.** Where is the frontend, the backend, the database, and the question to the model? The table in the [README](README.md) helps.
-3. **Run it.** On one laptop with Docker, with your own Ollama as the model: see "Run it on your laptop" in the README. No key needed. No Docker? The README also shows a way without it.
+3. **Run it.** On one laptop with npm and your own Ollama as the model: see "Run it on your laptop with npm" in the README. No key or Docker needed.
 4. **Make it yours.** A new name, a new logo, new colors: see "Make it yours" below.
 5. **Put it on GitHub.** The owner creates the repository and pushes the code: see "Put it on GitHub" below. Then **Settings**, **Collaborators**: invite your teammates, and they accept. Look at your files on github.com: `.env` must **not** be there, this is where keys live. `.github` must be there, it holds the pipeline.
 6. **Lock main.** The owner adds one rule: see "Lock main" below. From now on, every change needs a pull request and the approval of a teammate.
@@ -22,13 +22,13 @@ You have a favorite? Rewrite the app in another stack, or use another host or pi
 
 | What | Who | How |
 | --- | --- | --- |
-| Docker Desktop* | One laptop per group | [docker.com](https://www.docker.com/products/docker-desktop/), about 600 MB. Start it once |
+| Docker Desktop (optional) | One laptop per group | [docker.com](https://www.docker.com/products/docker-desktop/), about 600 MB. Start it once if using Docker |
 | Ollama | The same laptop | [ollama.com](https://ollama.com/download), then `ollama pull qwen3.5:0.8b` |
 | Node.js 26 | The same laptop | [nodejs.org](https://nodejs.org). It brings npm. pnpm works too |
 | Git | The owner | [git-scm.com](https://git-scm.com). Optional: [GitHub Desktop](https://desktop.github.com), Git with buttons and an easy sign-in |
 | GitHub account | Everyone | [github.com](https://github.com) |
 
-\* Docker is a big download. You do not have it, and you do not want to install it? Leave it out: the app also runs without Docker, with PGlite. See "No Docker at all" in the README.
+The app also runs without Docker, with PGlite. See "Run it on your laptop with npm" in the README.
 
 Is it all there? Each line must print a version (`docker` only if you use it):
 
