@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:pglite": "pglite-server --db=.data --port=5433 --max-connections=20 --run \"node node_modules/next/dist/bin/next dev\"",
+    "dev": "pglite-server --db=.data --port=5433 --max-connections=20 --run \"node node_modules/next/dist/bin/next dev\"",
+    "dev:pglite": "npm run dev",
+    "dev:postgres": "next dev",
     "build": "next build",
     "start": "next start"
   },

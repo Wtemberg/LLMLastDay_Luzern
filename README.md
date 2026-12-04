@@ -22,40 +22,23 @@ A small chat app: one page, one backend file, one database table. Built with Nex
 | `LLM_MODEL` | On your laptop: a model from `ollama ls`. Online: from your lecturer |
 | `ACCESS_CODE` | A code that your group chooses. Everyone who wants to chat needs it |
 
-## Run it on your laptop
+## Run it on your laptop with npm
 
-[Ollama](https://ollama.com/download) must be running. For the first two ways, [Docker Desktop](https://www.docker.com/products/docker-desktop/) too.
+Install [Node.js 26](https://nodejs.org) and [Ollama](https://ollama.com/download), and start Ollama. Docker is not needed. Open a terminal in this folder:
 
-Open a terminal in this folder. Get the model and make your `.env`:
-
-```bash
+```powershell
 ollama pull qwen3.5:0.8b
-cp .env.example .env
-```
-
-**Everything in Docker:** the app and its database.
-
-```bash
-docker compose up --build
-```
-
-**Only the database in Docker:** the app runs directly on your laptop. You see your changes right away.
-
-```bash
-docker compose up -d db
+Copy-Item .env.example .env
 npm install
 npm run dev
 ```
 
-You have pnpm? Then `pnpm install` and `pnpm dev`.
+On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`. If you already have a `.env`, keep it and check its settings rather than overwriting it. For the local database, set `DATABASE_URL=postgres://chat:chat@127.0.0.1:5433/chat`.
 
-**No Docker at all:** Docker is a big download. You do not have it? Then the database runs inside the project, with [PGlite](https://pglite.dev). There is nothing more to install.
+Open http://localhost:3000. The access code from `.env.example` is `change-me`. Stop the app with `Ctrl` + `C`. The included [PGlite](https://pglite.dev) database stores chats in `.data`; start only one copy of the app at a time. When you stop it, it may print an error.
 
-```bash
-npm install
-npm run dev:pglite
-```
+## Run with Docker
 
-Your chats are kept in the folder `.data`. Start it only once at a time. When you stop it, it may print an error: that is fine.
+To run the app and PostgreSQL in Docker, start Docker Desktop and run `docker compose up --build`. To run only PostgreSQL in Docker, run `docker compose up -d db`, then `npm install` and `npm run dev:postgres`. Both ways also need `.env` and Ollama as described above.
 
-Open http://localhost:3000. The access code is `change-me`. Stop the app with `Ctrl` + `C`, and before you change from one way to the other, also run `docker compose down`. Your chats stay.
+Stop Docker with `docker compose down` before starting the local PGlite database: both use port 5433. Docker's database and `.data` are separate, so chats do not automatically move between them.
